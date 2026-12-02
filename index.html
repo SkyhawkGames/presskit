@@ -36,10 +36,15 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .hook{font:600 clamp(26px,3.6vw,40px)/1.15 Barlow,sans-serif;text-transform:uppercase;margin:0 0 10px}
 .status{color:var(--dim);font-family:Barlow,sans-serif;font-size:20px;text-transform:uppercase;margin-bottom:24px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 22px;background:var(--bone);color:var(--ink);text-decoration:none;font-weight:600;font-size:19px;text-transform:uppercase}
-.btn.alt{background:transparent;color:var(--bone);border:1px solid var(--bone)}
-.btn.red{background:var(--red);color:#fff}
-.btn:hover{filter:brightness(1.08)}
+.btn{display:inline-block;padding:12px 22px;background:var(--bone);color:var(--ink);border:1px solid var(--bone);text-decoration:none;font-weight:600;font-size:19px;text-transform:uppercase;transition:background-color .15s,color .15s,border-color .15s}
+.btn.alt{background:transparent;color:var(--bone)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+/* hover = a flat colour swap, nothing else (the old brightness filter washed the bone button out to grey-white):
+   bone -> red, outline -> filled bone, red -> deeper red. Keyboard focus gets the same look. */
+.btn:hover,.btn:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+.btn.red:hover,.btn.red:focus-visible{background:#9e2318;border-color:#9e2318;color:#fff}
+span.btn{cursor:default}
 .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
 dl.facts{display:grid;grid-template-columns:150px 1fr;margin:0;border-top:1px solid var(--line)}
@@ -81,7 +86,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);fon
 <div class="wrap">
 <p class="hook">It starts with one stone. It ends with a black hole.</p>
 <div class="status">In development · Coming February 2027 · Windows PC (Steam)</div>
-<div class="btns"><span class="btn red">Coming to Steam</span><a class="btn" href="https://drive.google.com/drive/folders/1LGA58Uikg844xzm0UNO0C3hlEQrKenR3">Download press kit</a><a class="btn alt" href="#trailer">Watch the trailer</a></div>
+<div class="btns"><span class="btn red" title="The Steam page is coming soon">Coming to Steam</span><a class="btn" href="https://drive.google.com/drive/folders/1LGA58Uikg844xzm0UNO0C3hlEQrKenR3">Download press kit</a><a class="btn alt" href="#trailer">Watch the trailer</a></div>
 </div></header>
 
 <section id="trailer"><div class="wrap">
